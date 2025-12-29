@@ -1,0 +1,29 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tp1-master", "tp1-master", "{B6C3D6EE-1AA2-EC89-92FB-51CDEFC03582}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PIF1006-tp1", "tp1-master\PIF1006-tp1.csproj", "{5995D2A3-4411-B38B-7BC5-939A502D21F3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5995D2A3-4411-B38B-7BC5-939A502D21F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5995D2A3-4411-B38B-7BC5-939A502D21F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5995D2A3-4411-B38B-7BC5-939A502D21F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5995D2A3-4411-B38B-7BC5-939A502D21F3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{5995D2A3-4411-B38B-7BC5-939A502D21F3} = {B6C3D6EE-1AA2-EC89-92FB-51CDEFC03582}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6BBC2505-735E-4184-86C5-38E1C6CE3B95}
+	EndGlobalSection
+EndGlobal
