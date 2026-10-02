@@ -23,113 +23,33 @@ namespace PIF1006_tp1
 
         private void LoadFromFile(string filePath)
         {
-            // verification si du fichier existe
-            if (!File.Exists(filePath))
-            {
-                Console.WriteLine($"ERREUR : Le fichier '{filePath}' est introuvable");
-                IsValid = false;
-                return;
-            }
-
             try
             {
-                string[] lines = File.ReadAllLines(filePath);
-
-                // 1 on charge les etats 
-                foreach (var line in lines)
+                var lines = File.ReadAllLines(filePath).Select(l => l.Trim().TrimStart('\uFEFF'))
+                    .Where(l => l.Length > 0 && !l.StartsWith("#")).Select(l => l.Split((char[])null, StringSplitOptions.RemoveEmptyEntries)).ToList();
+                foreach (var parts in lines)
                 {
-                    if (string.IsNullOrWhiteSpace(line)) continue;
-                    string[] parts = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-
-                    if (parts[0].ToLower() == "state" && parts.Length >= 4)
-                    {
-                        string name = parts[1];
-                        // Vérification doublon d'état (robustesse)
-                        if (States.Any(s => s.Name == name)) continue;
-
-                        bool isFinal = parts[2] == "1";
-                        bool isInitial = parts[3] == "1";
-
-                        State newState = new State(name, isFinal);
-                        States.Add(newState);
-
-                        if (isInitial)
-                        {
-                            if (InitialState != null)
-                            {
-                                Console.WriteLine($"ERREUR i ne peut avoir qu'un seul etat initial conflit entre {InitialState.Name} et {name}");
-                                IsValid = false;
-                            }
-                            InitialState = newState;
-                        }
-                    }
+                    if(parts.Length != 4 || (parts[0] != "state" && parts[0] != "transition"))
+                        throw new FormatException("Ligne malformée");
+                    if(parts[0] != "state") continue;
+                    if((parts[2] != "0" && parts[2] != "1") || (parts[3] != "0" && parts[3] != "1"))
+                        throw new FormatException("Indicateur d'état invalide");
+                    if(States.Any(x=>x.Name==parts[1])) throw new FormatException("État dupliqué");
+                    var state=new State(parts[1],parts[2]=="1"); States.Add(state);
+                    if(parts[3]=="1") {if(InitialState!=null)throw new FormatException("Plusieurs états initiaux");InitialState=state;}
                 }
-
-                //  2 on charge les ransitions 
-                foreach (var line in lines)
+                if(States.Count==0 || InitialState==null)throw new FormatException("État initial manquant");
+                foreach(var parts in lines.Where(p=>p[0]=="transition"))
                 {
-                    if (string.IsNullOrWhiteSpace(line)) continue;
-                    string[] parts = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-
-                    if (parts[0].ToLower() == "transition" && parts.Length >= 4)
-                    {
-                        string sourceName = parts[1];
-                        string inputStr = parts[2];
-                        string targetName = parts[3];
-
-                        // validation du format char
-                        if (inputStr.Length != 1) continue;
-                        char input = inputStr[0];
-
-                        State source = States.FirstOrDefault(s => s.Name == sourceName);
-                        State target = States.FirstOrDefault(s => s.Name == targetName);
-
-                        //  ci l'etat n'est pas trouve la transition est ignoree
-                        if (source == null || target == null)
-                        {
-                            Console.WriteLine($" Transition ignoree etat '{sourceName}' ou '{targetName}' inexistant");
-                            continue;
-                        }
-
-                        // verifier le determinisme
-                        if (source.Transitions.Any(t => t.Input == input))
-                        {
-                            Console.WriteLine($" NON-DeTERMINISTE: L'etat '{source.Name}' a deja une transition pour l'entree '{input}'");
-                            IsValid = false;
-                        }
-                        else
-                        {
-                            source.Transitions.Add(new Transition(input, target));
-                        }
-                    }
-                }
-
-                // 3  validation  finale
-                if (States.Count == 0)
-                {
-                    Console.WriteLine("ERREUR: L'automate ne contient aucun etat.");
-                    IsValid = false;
-                }
-                if (InitialState == null)
-                {
-                    Console.WriteLine("ERREUR:  etat initial non defini.");
-                    IsValid = false;
-                }
-
-                if (!IsValid)
-                {
-                    Console.WriteLine(">>> ECHEC : L'automate est invalide.");
-                }
-                else
-                {
-                    Console.WriteLine(">>> SUCCES: Automate charge et valide.");
+                    var source=States.FirstOrDefault(x=>x.Name==parts[1]);
+                    var target=States.FirstOrDefault(x=>x.Name==parts[3]);
+                    if(source==null || target==null || parts[2].Length!=1)throw new FormatException("Transition invalide");
+                    if(source.Transitions.Any(t=>t.Input==parts[2][0]))throw new FormatException("Automate non déterministe");
+                    source.Transitions.Add(new Transition(parts[2][0],target));
                 }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"ERREUR  lors de la lecture du fichier: {ex.Message}");
-                IsValid = false;
-            }
+            catch(Exception e) when (e is IOException || e is UnauthorizedAccessException || e is FormatException)
+            { IsValid=false; Console.WriteLine("Automate invalide : " + e.Message); }
         }
 
         public bool Validate(string input)

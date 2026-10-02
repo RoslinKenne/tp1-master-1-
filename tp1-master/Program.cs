@@ -7,12 +7,19 @@ namespace PIF1006_tp1
     {
         static void Main(string[] args)
         {
+            if (args.Length == 2) {
+                var a = new Automate(args[0]);
+                bool accepte = a.IsValid && a.Validate(args[1]);
+                Console.WriteLine(accepte ? "ACCEPTE" : "REFUSE");
+                Environment.ExitCode = !a.IsValid ? 2 : accepte ? 0 : 1;
+                return;
+            }
             bool applicationOuverte = true;
 
             while (applicationOuverte)
             {
                 // 1. ENTeTE ET MENU PRINCIPAL
-                Console.Clear();
+                if (!Console.IsOutputRedirected) Console.Clear();
                 Console.ForegroundColor = ConsoleColor.Green;
                 Console.WriteLine("=================================================================");
                 Console.WriteLine("   PIF1006 - TP1 : Validateur d'automates ");
@@ -38,7 +45,7 @@ namespace PIF1006_tp1
                 Console.Write("\nVotre choix : ");
                 string choixFichier = Console.ReadLine();
 
-                if (choixFichier?.Trim() == "8")
+                if (choixFichier == null || choixFichier.Trim() == "8")
                 {
                     applicationOuverte = false;
                     continue; 
@@ -65,6 +72,7 @@ namespace PIF1006_tp1
 
                 // 2. CHARGEMENT DE L'AUTOMATE
                 Console.WriteLine($"\nChargement de '{filePath}'...");
+                if (!System.IO.File.Exists(filePath) && !System.IO.Path.IsPathRooted(filePath)) filePath = System.IO.Path.Combine(AppContext.BaseDirectory, filePath);
                 Automate automate = new Automate(filePath);
 
                 if (!automate.IsValid)
@@ -90,11 +98,8 @@ namespace PIF1006_tp1
                     Console.Write("\nEntrez une chaine à valider (0 et 1 uniquement) : ");
                     string input = Console.ReadLine();
 
-                    if (string.IsNullOrWhiteSpace(input))
-                    {
-                        Console.WriteLine("Erreur : L'entre est vide.");
-                    }
-                    else if (input.Any(c => c != '0' && c != '1'))
+                    if (input == null) return;
+                    if (input.Any(c => c != '0' && c != '1'))
                     {
                         Console.WriteLine("Erreur : Caracteres invalides detecte.");
                     }
@@ -122,6 +127,7 @@ namespace PIF1006_tp1
                     Console.Write("Votre choix (1-3) : ");
                     
                     string choixAction = Console.ReadLine();
+                    if (choixAction == null) return;
 
                     if (choixAction == "2")
                     {

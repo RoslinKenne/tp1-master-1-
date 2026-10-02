@@ -1,38 +1,36 @@
 {
   "version": 3,
   "targets": {
-    "net5.0": {}
+    "net8.0": {}
   },
   "libraries": {},
   "projectFileDependencyGroups": {
-    "net5.0": []
+    "net8.0": []
   },
   "packageFolders": {
-    "C:\\Users\\Admin\\.nuget\\packages\\": {}
+    "C:\\Users\\Admin\\Documents\\Codex\\2026-10-02\\travaille-sur-mon-pc-windows-commence\\work\\nuget-packages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Admin\\Downloads\\tp1-master (1)\\tp1-master\\PIF1006-tp1.csproj",
+      "projectUniqueName": "C:\\Users\\Admin\\Documents\\Codex\\2026-10-02\\travaille-sur-mon-pc-windows-commence\\work\\repos\\tp1-master-1-\\tp1-master\\PIF1006-tp1.csproj",
       "projectName": "PIF1006-tp1",
-      "projectPath": "C:\\Users\\Admin\\Downloads\\tp1-master (1)\\tp1-master\\PIF1006-tp1.csproj",
-      "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Admin\\Downloads\\tp1-master (1)\\tp1-master\\obj\\",
+      "projectPath": "C:\\Users\\Admin\\Documents\\Codex\\2026-10-02\\travaille-sur-mon-pc-windows-commence\\work\\repos\\tp1-master-1-\\tp1-master\\PIF1006-tp1.csproj",
+      "packagesPath": "C:\\Users\\Admin\\Documents\\Codex\\2026-10-02\\travaille-sur-mon-pc-windows-commence\\work\\nuget-packages",
+      "outputPath": "C:\\Users\\Admin\\Documents\\Codex\\2026-10-02\\travaille-sur-mon-pc-windows-commence\\work\\repos\\tp1-master-1-\\tp1-master\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "C:\\Users\\Admin\\Documents\\Codex\\2026-10-02\\travaille-sur-mon-pc-windows-commence\\work\\NuGet.Config"
       ],
       "originalTargetFrameworks": [
-        "net5.0"
+        "net8.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
-        "net5.0": {
-          "targetAlias": "net5.0",
+        "net8.0": {
+          "targetAlias": "net8.0",
           "projectReferences": {}
         }
       },
@@ -45,12 +43,11 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      },
-      "SdkAnalysisLevel": "10.0.100"
+      }
     },
     "frameworks": {
-      "net5.0": {
-        "targetAlias": "net5.0",
+      "net8.0": {
+        "targetAlias": "net8.0",
         "imports": [
           "net461",
           "net462",
@@ -62,30 +59,12 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Ref",
-            "version": "[5.0.0, 5.0.0]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Host.win-x64",
-            "version": "[5.0.17, 5.0.17]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Ref",
-            "version": "[5.0.0, 5.0.0]"
-          },
-          {
-            "name": "Microsoft.WindowsDesktop.App.Ref",
-            "version": "[5.0.0, 5.0.0]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.407/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
